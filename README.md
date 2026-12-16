@@ -31,25 +31,36 @@ Do this after the DNS records below are in place. Once a custom domain is set, k
 gh api -X PUT repos/kyphilip/kyphilip.github.io/pages -f cname=www.kyphilip.com
 ```
 
-## 3. Point kyphilip.com at GitHub
+## 3. Point kyphilip.com at GitHub (Namecheap)
 
-Log in where the domain was bought. First check that **kyphilip.com is still registered and set to auto-renew**, since it was bought years ago. Remove any parking or forwarding records, then add:
+1. Log in to Namecheap → **Domain List**. Check that **kyphilip.com hasn't expired and has auto-renew on**, since it was bought years ago. Then click **Manage**.
+2. On the **Domain** tab, under **Nameservers**, make sure it says **Namecheap BasicDNS**. If it shows "Custom DNS", switch it and save.
+3. Open the **Advanced DNS** tab. Under **Host Records**, delete Namecheap's defaults: usually a `CNAME Record` for `www` pointing at `parkingpage.namecheap.com`, and a `URL Redirect Record` for `@`.
+4. Click **Add New Record** for each of these, leaving TTL on **Automatic**:
 
-| Type  | Host / Name | Value |
-|-------|-------------|-------|
-| A     | `@`         | `185.199.108.153` |
-| A     | `@`         | `185.199.109.153` |
-| A     | `@`         | `185.199.110.153` |
-| A     | `@`         | `185.199.111.153` |
-| AAAA  | `@`         | `2606:50c0:8000::153` |
-| AAAA  | `@`         | `2606:50c0:8001::153` |
-| AAAA  | `@`         | `2606:50c0:8002::153` |
-| AAAA  | `@`         | `2606:50c0:8003::153` |
-| CNAME | `www`       | `kyphilip.github.io` |
+| Type          | Host  | Value |
+|---------------|-------|-------|
+| A Record      | `@`   | `185.199.108.153` |
+| A Record      | `@`   | `185.199.109.153` |
+| A Record      | `@`   | `185.199.110.153` |
+| A Record      | `@`   | `185.199.111.153` |
+| CNAME Record  | `www` | `kyphilip.github.io.` |
+| AAAA Record   | `@`   | `2606:50c0:8000::153` *(optional, IPv6)* |
+| AAAA Record   | `@`   | `2606:50c0:8001::153` *(optional)* |
+| AAAA Record   | `@`   | `2606:50c0:8002::153` *(optional)* |
+| AAAA Record   | `@`   | `2606:50c0:8003::153` *(optional)* |
 
-Then set the custom domain (step 2). GitHub sends `kyphilip.com` to `www.kyphilip.com`. DNS can take from a few minutes to a few hours. Once **Settings → Pages** shows the DNS check passing, tick **Enforce HTTPS**.
+5. Click the green tick to save each row. Then set the custom domain (step 2). GitHub sends `kyphilip.com` to `www.kyphilip.com`.
 
-Recommended: verify the domain under the **kyphilip organization's Settings → Pages → Add a domain**. It gives you a TXT record to add at the registrar, and stops anyone else from claiming kyphilip.com on GitHub.
+Namecheap changes usually show up within 30 minutes, though they can take longer. To check from a terminal:
+
+```bash
+dig +short www.kyphilip.com
+```
+
+It should print `kyphilip.github.io.` and the four `185.199.x.153` addresses. Once **Settings → Pages** shows the DNS check passing, tick **Enforce HTTPS**. The certificate can take up to an hour to be issued.
+
+Recommended: verify the domain under the **kyphilip organization's Settings → Pages → Add a domain**. GitHub gives you a TXT record (host like `_github-pages-challenge-kyphilip`) to add the same way in Advanced DNS. It stops anyone else from claiming kyphilip.com on GitHub.
 
 ## 4. Connect the two forms (Formspree, free)
 
@@ -90,5 +101,5 @@ Then open http://localhost:8080. The forms only send from the live site.
 ## Design notes
 
 - Fonts: Cormorant Garamond (headings), Source Serif 4 (body), Noto Nastaliq Urdu (the Ghalib line only, subset to just those characters so it loads fast). All from Google Fonts.
-- Colours are CSS variables at the top of `style.css`: warm paper, ink, a terracotta accent, and a night-blue for the Ghalib band.
+- Colours are CSS variables at the top of `style.css`: a soft sky-grey background (picked up from the cover's sky), deep ink, a terracotta accent, and a night-blue for the Ghalib band and footer.
 - The dashed "road marking" before each section label is a nod to the road running through the bio.

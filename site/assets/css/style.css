@@ -1,24 +1,26 @@
 /* ==========================================================================
    K Y Philip · author site
-   Colours and fonts live in :root. Placeholder text is wrapped in .ph
+   Colours (a soft sky palette, picked up from the cover) and fonts live in :root. Placeholder text is wrapped in .ph
    (yellow highlighter) so anything still to be filled in is easy to spot.
    ========================================================================== */
 
 :root {
-  --paper: #F5EFE4;
-  --paper-2: #EDE3D1;
-  --paper-3: #E2D4BC;
-  --card: #FBF7EF;
-  --ink: #1E1A16;
-  --ink-soft: #463E36;
-  --muted: #6E6256;
-  --rule: #D6C8B0;
-  --field-border: #8F8270;
+  --paper: #F6F8FA;
+  --paper-2: #E8EEF4;
+  --paper-3: #D9E3EC;
+  --card: #FFFFFF;
+  --ink: #18212D;
+  --ink-soft: #384455;
+  --muted: #5B6676;
+  --rule: #D3DCE5;
+  --field-border: #8792A2;
   --accent: #A4452A;
   --accent-dark: #86361F;
   --night: #172A3A;
   --gold: #E2B866;
   --cream: #F7F0E1;
+  --header-bg: rgba(246, 248, 250, .88);
+  --glow: rgba(140, 175, 215, .30);
 
   --display: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
   --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
@@ -124,7 +126,7 @@ p { margin: 0 0 1.1em; }
 /* ---------- Header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(245, 239, 228, .88);
+  background: var(--header-bg);
   -webkit-backdrop-filter: saturate(1.2) blur(10px);
   backdrop-filter: saturate(1.2) blur(10px);
   border-bottom: 1px solid transparent;
@@ -179,7 +181,7 @@ p { margin: 0 0 1.1em; }
     display: none; flex-direction: column; align-items: stretch; gap: 0;
     padding: .25rem var(--gutter) 1.5rem;
     background: var(--paper); border-bottom: 1px solid var(--rule);
-    box-shadow: 0 18px 30px -24px rgba(30, 26, 22, .45);
+    box-shadow: 0 18px 30px -24px rgba(24, 33, 45, .45);
   }
   .js .site-nav.is-open { display: flex; }
   .js .site-nav a { padding: .9rem 0; border-bottom: 1px solid var(--rule); font-size: 1.1rem; }
@@ -195,7 +197,7 @@ p { margin: 0 0 1.1em; }
 .hero::before {
   content: ""; position: absolute; pointer-events: none;
   right: -12%; top: -25%; width: min(70vw, 900px); aspect-ratio: 1;
-  background: radial-gradient(closest-side, rgba(226, 184, 102, .32), rgba(226, 184, 102, 0));
+  background: radial-gradient(closest-side, var(--glow), transparent);
 }
 
 .hero-grid {
@@ -225,8 +227,8 @@ p { margin: 0 0 1.1em; }
   border-radius: 2px 6px 6px 2px;
   box-shadow:
     0 1px 1px rgba(0, 0, 0, .08),
-    0 32px 60px -22px rgba(30, 26, 22, .6),
-    0 18px 30px -18px rgba(30, 26, 22, .4);
+    0 32px 60px -22px rgba(24, 33, 45, .6),
+    0 18px 30px -18px rgba(24, 33, 45, .4);
   transform: rotateY(-9deg) rotateX(2deg);
   transform-origin: left center;
   transition: transform .7s cubic-bezier(.2, .7, .2, 1);
@@ -368,7 +370,7 @@ p { margin: 0 0 1.1em; }
 .portrait { margin: 0; position: sticky; top: calc(var(--header-h) + 2rem); }
 .portrait img {
   width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius);
-  box-shadow: 0 24px 50px -28px rgba(30, 26, 22, .55);
+  box-shadow: 0 24px 50px -28px rgba(24, 33, 45, .55);
 }
 
 .about-text p { max-width: 36em; }
@@ -448,17 +450,17 @@ input[type="file"]::file-selector-button {
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* ---------- Footer ---------- */
-.site-footer { padding-block: 3.5rem 2.5rem; background: var(--ink); color: rgba(245, 239, 228, .75); }
+.site-footer { padding-block: 3.5rem 2.5rem; background: var(--ink); color: rgba(246, 248, 250, .75); }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem; }
 .site-footer .wordmark { margin: 0; font-size: 2rem; color: var(--paper); }
 .footer-tag { margin: .2rem 0 0; font-family: var(--display); font-style: italic; font-size: 1.15rem; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
-.footer-nav a { color: rgba(245, 239, 228, .78); text-decoration: none; font-size: .95rem; }
+.footer-nav a { color: rgba(246, 248, 250, .78); text-decoration: none; font-size: .95rem; }
 .footer-nav a:hover { color: var(--paper); }
 .copy {
   width: 100%; margin: 0; padding-top: 1.5rem;
-  border-top: 1px solid rgba(245, 239, 228, .15);
-  font-size: .85rem; color: rgba(245, 239, 228, .58);
+  border-top: 1px solid rgba(246, 248, 250, .15);
+  font-size: .85rem; color: rgba(246, 248, 250, .58);
 }
 
 /* ---------- Simple pages (thanks, 404) ---------- */
