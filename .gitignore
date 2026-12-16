@@ -1,0 +1,4 @@
+.DS_Store
+.claude/settings.local.json
+# Book chapters, if copied in for reference: keep them out of the public repo
+manuscript/
