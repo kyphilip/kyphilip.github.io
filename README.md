@@ -14,24 +14,22 @@ site/
 .github/workflows/pages.yml   deploys site/ to GitHub Pages
 ```
 
-## 1. Put it on GitHub
+## 1. Where it lives
 
-From this folder, using the GitHub CLI:
+- **Repo:** [kyphilip/kyphilip.github.io](https://github.com/kyphilip/kyphilip.github.io), in the `kyphilip` organization. It's public, as GitHub Pages needs on the free plan.
+- **Live now at:** https://kyphilip.github.io/
+- **Pages source:** GitHub Actions (*Settings → Pages*). Every push to `main` redeploys `site/`. Watch progress in the *Actions* tab.
+
+## 2. Add the custom domain (once DNS is set up)
+
+Do this after the DNS records below are in place. Once a custom domain is set, kyphilip.github.io redirects to it, so setting it early makes the site unreachable until DNS works.
+
+- In the repo: **Settings → Pages → Custom domain**, enter `www.kyphilip.com`, and save.
+- Or from the command line:
 
 ```bash
-git init -b main
-git add .
-git commit -m "Author site for kyphilip.com"
-gh repo create kyphilip.com --public --source=. --remote=origin --push
+gh api -X PUT repos/kyphilip/kyphilip.github.io/pages -f cname=www.kyphilip.com
 ```
-
-The repo needs to be public for GitHub Pages on a free account.
-
-## 2. Turn on GitHub Pages
-
-1. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. **Actions** tab: the first "Deploy site to GitHub Pages" run will have failed because Pages wasn't on yet. Open it and click **Re-run all jobs**. After about a minute the site is live at `https://tatsuonline.github.io/kyphilip.com/`. The home page works there. The thank-you and 404 pages only look right once the custom domain is set, because they link from the site's root.
-3. **Settings → Pages → Custom domain:** enter `www.kyphilip.com` and save.
 
 ## 3. Point kyphilip.com at GitHub
 
@@ -47,11 +45,11 @@ Log in where the domain was bought. First check that **kyphilip.com is still reg
 | AAAA  | `@`         | `2606:50c0:8001::153` |
 | AAAA  | `@`         | `2606:50c0:8002::153` |
 | AAAA  | `@`         | `2606:50c0:8003::153` |
-| CNAME | `www`       | `tatsuonline.github.io` |
+| CNAME | `www`       | `kyphilip.github.io` |
 
-GitHub then sends `kyphilip.com` to `www.kyphilip.com`. DNS can take from a few minutes to a few hours. Once **Settings → Pages** shows the DNS check passing, tick **Enforce HTTPS**.
+Then set the custom domain (step 2). GitHub sends `kyphilip.com` to `www.kyphilip.com`. DNS can take from a few minutes to a few hours. Once **Settings → Pages** shows the DNS check passing, tick **Enforce HTTPS**.
 
-Recommended: verify the domain under your GitHub profile's **Settings → Pages → Add a domain**. It gives you a TXT record to add at the registrar, and stops anyone else from claiming kyphilip.com on GitHub.
+Recommended: verify the domain under the **kyphilip organization's Settings → Pages → Add a domain**. It gives you a TXT record to add at the registrar, and stops anyone else from claiming kyphilip.com on GitHub.
 
 ## 4. Connect the two forms (Formspree, free)
 
