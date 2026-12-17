@@ -285,6 +285,39 @@ p { margin: 0 0 1.1em; }
 .details dt { color: var(--muted); }
 .details dd { margin: 0; text-align: right; }
 
+/* Advance praise */
+.section--praise { padding-top: 0; }
+.praise { border-top: 1px solid var(--rule); padding-top: clamp(3.5rem, 7vw, 5.5rem); }
+.quote { margin: 0; }
+.quote blockquote { margin: 0; }
+.quote p {
+  font-family: var(--display); font-style: italic; font-size: 1.45rem; line-height: 1.35;
+  margin: 0 0 1.25rem;
+}
+.quote figcaption { font-size: .9rem; line-height: 1.5; color: var(--muted); }
+.quote figcaption strong { display: block; color: var(--ink); font-weight: 600; letter-spacing: .02em; }
+.quote--lead {
+  max-width: 54rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  padding-left: 1.75rem; border-left: 2px solid var(--accent);
+}
+.quote--lead p { font-size: clamp(1.6rem, 2.8vw, 2.15rem); line-height: 1.3; }
+.quote-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); align-items: stretch;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+}
+.quote-grid .quote {
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius);
+}
+/* Opening and closing marks; the opening one hangs so the words line up */
+.quote blockquote p { text-indent: -.33em; }
+.quote blockquote p::before { content: "\201C"; }
+.quote blockquote p::after { content: "\201D"; }
+.home-team { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.home-team__title { font-size: 1.6rem; margin-bottom: 1.25rem; }
+.quote-grid--two { grid-template-columns: repeat(2, 1fr); max-width: 54rem; }
+
 /* Pre-order */
 .preorder-grid {
   display: grid; grid-template-columns: .85fr 1.15fr; align-items: start;
@@ -506,6 +539,9 @@ input[type="file"]::file-selector-button {
   .glance, .portrait { position: static; }
   .preorder-grid { grid-template-columns: 1fr; }
   .portrait { max-width: 320px; }
+}
+@media (max-width: 760px) {
+  .quote-grid, .quote-grid--two { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   body { font-size: 1.0625rem; }
