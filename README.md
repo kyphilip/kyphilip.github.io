@@ -94,7 +94,7 @@ Then open http://localhost:8080. The forms only send from the live site.
 
 ## Still to do
 
-- [ ] **After 25 December:** change the pre-order section to the regular price and how to buy. Search `index.html` for `₹199`, `Pre-order` and `25 December`.
+- [ ] **After 25 December:** change the pre-order section to the regular price and how to buy. Search `index.html` for `US$2`, `₹199`, `Pre-order`, `25 December` and `Paperback`.
 - [ ] **Other writing (hidden for now):** the "Before the book" section is in `index.html` with the `hidden` attribute. To use it, add the old blog's address and a few favourite pieces, remove `hidden`, and add a "Writing" link back to both navs.
 - [ ] **Optional:** a UPI QR code from Dad's payments app (most apps have "My QR"). Save it as `site/assets/img/upi-qr.png`, and it can go beside the UPI ID for people paying from a laptop.
 
