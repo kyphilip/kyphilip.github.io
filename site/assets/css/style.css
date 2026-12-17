@@ -73,6 +73,7 @@ h1, h2, h3 {
   color: var(--ink);
 }
 h2 { font-size: clamp(2.2rem, 4vw, 3.25rem); }
+.book-lead { font-size: clamp(1.85rem, 3.2vw, 2.6rem); line-height: 1.14; }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 h3 { font-size: 1.75rem; }

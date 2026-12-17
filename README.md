@@ -66,10 +66,10 @@ Recommended: verify the domain under the **kyphilip organization's Settings → 
 
 GitHub Pages can't receive form submissions, so the "Leave a note" and pre-order forms send through [Formspree](https://formspree.io). Its free plan covers both forms, with 50 submissions a month in total.
 
-1. Sign up at formspree.io with **Dad's email**, since submissions go to the account's email. Or use your own account and add his as a linked email.
+1. Sign up at formspree.io with **Dad's email**, since submissions go to the account's email, and confirm the address from the email Formspree sends. Or use your own account and add his as a linked email.
 2. Create two forms, **Note** and **Pre-order**. Each shows an endpoint like `https://formspree.io/f/abcdwxyz`.
-3. In `site/index.html`, replace `https://formspree.io/f/REPLACE_WITH_NOTE_FORM_ID` and `https://formspree.io/f/REPLACE_WITH_PREORDER_FORM_ID` with those two endpoints. Commit and push.
-4. In each form's Formspree settings, restrict it to the `kyphilip.com` domain.
+3. Put the endpoints in the two forms' `action` in `site/index.html`. Done: pre-order is `https://formspree.io/f/xrpklrwa` and note is `https://formspree.io/f/xnpvzlko`.
+4. If the form settings offer a domain restriction on Dad's plan, set it to `www.kyphilip.com`, so the forms only accept submissions from the site.
 5. Send a test note and a test pre-order from the live site, then check they arrive. If Formspree shows its own captcha or thank-you page instead of the site's, the submission still went through: the site falls back to Formspree's page whenever Formspree asks for an extra step.
 
 Notes on the free plan: no file uploads, so the pre-order form asks for the transaction ID, and people who prefer to send a screenshot are pointed to Dad's email. The site sends the forms in the background and shows its own thank-you pages, which avoids Formspree's paid redirect feature.
