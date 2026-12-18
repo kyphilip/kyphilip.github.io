@@ -314,8 +314,6 @@ p { margin: 0 0 1.1em; }
 .quote blockquote p { text-indent: -.33em; }
 .quote blockquote p::before { content: "\201C"; }
 .quote blockquote p::after { content: "\201D"; }
-.home-team { margin-top: clamp(3rem, 6vw, 4.5rem); }
-.home-team__title { font-size: 1.6rem; margin-bottom: 1.25rem; }
 
 /* Pre-order */
 .preorder-grid {
