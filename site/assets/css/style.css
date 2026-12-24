@@ -215,7 +215,6 @@ p { margin: 0 0 1.1em; }
 }
 .hero-lede { max-width: 34em; color: var(--ink-soft); }
 .actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2.1rem; }
-.hero-note { margin: 1.1rem 0 0; font-size: .92rem; color: var(--muted); }
 
 /* Book cover, tilted a little like a book on a table */
 .hero-book { display: flex; justify-content: center; perspective: 1600px; }
@@ -274,8 +273,6 @@ p { margin: 0 0 1.1em; }
 }
 .glance h3 { margin-bottom: 1.25rem; }
 .glance .details { margin-bottom: 1.75rem; }
-.glance-note { margin: .75rem 0 0; font-size: .85rem; color: var(--muted); text-align: center; }
-.was { color: var(--muted); font-size: .9em; margin-left: .25rem; }
 
 .details { margin: 0; border-top: 1px solid var(--rule); }
 .details div {
@@ -314,50 +311,6 @@ p { margin: 0 0 1.1em; }
 .quote blockquote p { text-indent: -.33em; }
 .quote blockquote p::before { content: "\201C"; }
 .quote blockquote p::after { content: "\201D"; }
-
-/* Pre-order */
-.preorder-grid {
-  display: grid; grid-template-columns: .85fr 1.15fr; align-items: start;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-}
-.step {
-  padding: clamp(1.5rem, 4vw, 2.5rem);
-  background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius);
-}
-.step h3 { margin-bottom: .75rem; }
-.step__num {
-  margin: 0 0 .4rem;
-  font-size: .78rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
-  color: var(--accent);
-}
-.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .75rem; margin: 0 0 1.75rem; }
-.price__now { font-family: var(--display); font-weight: 600; font-size: 3.25rem; line-height: 1; color: var(--ink); }
-.price__was { color: var(--muted); font-size: .95rem; white-space: nowrap; }
-
-.pay { padding: 1.25rem 0; border-top: 1px solid var(--rule); }
-.pay:last-child { padding-bottom: 0; }
-.pay__label { margin: 0 0 .5rem; font-size: .92rem; font-weight: 600; color: var(--ink-soft); }
-.pay__row {
-  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
-  padding: .55rem .55rem .55rem .95rem;
-  background: var(--paper); border: 1px solid var(--field-border); border-radius: var(--radius);
-}
-.pay__id {
-  min-width: 0; overflow-wrap: anywhere;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .98rem; color: var(--ink);
-}
-.pay__hint { margin: .5rem 0 0; font-size: .92rem; color: var(--muted); }
-
-.copy-btn {
-  flex: none;
-  padding: .45rem .95rem;
-  font: 600 .85rem/1 var(--serif); letter-spacing: .02em;
-  color: var(--ink); background: var(--card);
-  border: 1px solid var(--field-border); border-radius: 999px; cursor: pointer;
-  transition: background-color .2s, color .2s, border-color .2s;
-}
-.copy-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.copy-btn.is-copied { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 /* Ghalib interlude */
 .interlude {
@@ -431,7 +384,7 @@ p { margin: 0 0 1.1em; }
 .link-arrow span { display: inline-block; transition: transform .2s; }
 .link-arrow:hover span { transform: translateX(4px); }
 
-/* Leave a note */
+/* Leave a comment */
 .note-grid {
   display: grid; grid-template-columns: .9fr 1.3fr; align-items: start;
   gap: clamp(3rem, 6vw, 5.5rem);
@@ -534,7 +487,6 @@ input[type="file"]::file-selector-button {
   .hero::before { top: auto; bottom: -8%; right: 50%; width: 140vw; transform: translateX(50%); }
   .book { width: min(72%, 300px); }
   .glance, .portrait { position: static; }
-  .preorder-grid { grid-template-columns: 1fr; }
   .portrait { max-width: 320px; }
 }
 @media (max-width: 760px) {

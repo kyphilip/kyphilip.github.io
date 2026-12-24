@@ -57,36 +57,6 @@
     });
   });
 
-  // "Copy" buttons next to the UPI ID and PayPal address
-  const copyText = async (text) => {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return;
-    }
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    ta.remove();
-  };
-  document.querySelectorAll('[data-copy]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      try {
-        await copyText(btn.dataset.copy);
-        btn.textContent = 'Copied';
-        btn.classList.add('is-copied');
-      } catch {
-        btn.textContent = 'Copy failed';
-      }
-      clearTimeout(btn._t);
-      btn._t = setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('is-copied'); }, 2000);
-    });
-  });
-
   // Gentle fade-in as sections scroll into view
   const items = document.querySelectorAll('[data-reveal]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

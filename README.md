@@ -4,12 +4,11 @@ Author website for K Y Philip. It's plain HTML and CSS with no build step: every
 
 ```
 site/
-  index.html             the whole site: book, pre-order, Ghalib interlude, about, leave a note
-  thanks.html            shown after someone sends a note
-  preorder-thanks.html   shown after someone confirms a pre-order payment
+  index.html             the whole site: book, praise, leave a comment, Ghalib interlude, about
+  thanks.html            shown after someone sends a comment
   404.html               "Wrong turn" page (GitHub Pages uses it automatically)
   assets/css/style.css
-  assets/js/main.js      mobile menu, form sending, Copy buttons, scroll fade-ins
+  assets/js/main.js      mobile menu, form sending, scroll fade-ins
   assets/img/            cover.jpg, author.jpg, og-image.jpg (link preview), favicon.svg
 .github/workflows/pages.yml   deploys site/ to GitHub Pages
 ```
@@ -62,17 +61,14 @@ It should print `kyphilip.github.io.` and the four `185.199.x.153` addresses. On
 
 Recommended: verify the domain under the **kyphilip organization's Settings → Pages → Add a domain**. GitHub gives you a TXT record (host like `_github-pages-challenge-kyphilip`) to add the same way in Advanced DNS. It stops anyone else from claiming kyphilip.com on GitHub.
 
-## 4. Connect the two forms (Formspree, free)
+## 4. The comment form (Formspree, free)
 
-GitHub Pages can't receive form submissions, so the "Leave a note" and pre-order forms send through [Formspree](https://formspree.io). Its free plan covers both forms, with 50 submissions a month in total.
+GitHub Pages can't receive form submissions, so the "Leave a comment" form sends through [Formspree](https://formspree.io) to the email on that Formspree account. Comments are private: they aren't shown on the site. The free plan allows 50 submissions a month.
 
-1. Sign up at formspree.io with **Dad's email**, since submissions go to the account's email, and confirm the address from the email Formspree sends. Or use your own account and add his as a linked email.
-2. Create two forms, **Note** and **Pre-order**. Each shows an endpoint like `https://formspree.io/f/abcdwxyz`.
-3. Put the endpoints in the two forms' `action` in `site/index.html`. Done: pre-order is `https://formspree.io/f/xrpklrwa` and note is `https://formspree.io/f/xnpvzlko`.
-4. If the form settings offer a domain restriction on Dad's plan, set it to `www.kyphilip.com`, so the forms only accept submissions from the site.
-5. Send a test note and a test pre-order from the live site, then check they arrive. If Formspree shows its own captcha or thank-you page instead of the site's, the submission still went through: the site falls back to Formspree's page whenever Formspree asks for an extra step.
-
-Notes on the free plan: no file uploads, so the pre-order form asks for the transaction ID, and people who prefer to send a screenshot are pointed to Dad's email. The site sends the forms in the background and shows its own thank-you pages, which avoids Formspree's paid redirect feature.
+- The form's endpoint is `https://formspree.io/f/xnpvzlko` (the form named **Note** in Formspree), set in its `action` in `site/index.html`.
+- If the form settings offer a domain restriction, set it to `www.kyphilip.com`, so it only accepts submissions from the site.
+- To check it, send a test comment from the live site. If Formspree shows its own captcha or thank-you page instead of the site's, the submission still went through.
+- The old **Pre-order** form (`xrpklrwa`) is no longer used by the site. Keep it in Formspree until every pre-order has been delivered, since it holds the buyers' details.
 
 ## 5. Updating the site
 
@@ -90,13 +86,12 @@ The site redeploys automatically within a minute or two. To preview first:
 python3 -m http.server 8080 --directory site
 ```
 
-Then open http://localhost:8080. The forms only send from the live site.
+Then open http://localhost:8080. The form only sends from the live site.
 
 ## Still to do
 
-- [ ] **After 25 December:** change the pre-order section to the regular price and how to buy. Search `index.html` for `US$2`, `₹199`, `Pre-order`, `25 December` and `Paperback`.
+- [ ] **Once Amazon lists the book:** add a "Buy on Amazon" button to the hero and the "At a glance" box in `index.html`, and remove "Coming soon" from the hero.
 - [ ] **Other writing (hidden for now):** the "Before the book" section is in `index.html` with the `hidden` attribute. To use it, add the old blog's address and a few favourite pieces, remove `hidden`, and add a "Writing" link back to both navs.
-- [ ] **Optional:** a UPI QR code from Dad's payments app (most apps have "My QR"). Save it as `site/assets/img/upi-qr.png`, and it can go beside the UPI ID for people paying from a laptop.
 
 ## Design notes
 
